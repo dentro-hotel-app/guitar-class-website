@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Guitar Classes - Poonam Krishna Tamuli</title>
+
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background: #fafafa;
+            color: #222;
+            overflow-x: hidden;
+        }
+
+        /* ==================== HEADER WITH PARTICLES ==================== */
+
+        header {
+            height: 80vh;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .bg-fallback {
+            background: url("https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1600&q=80")
+                center/cover no-repeat;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        header h1 {
+            position: relative;
+            z-index: 2;
+            color: white;
+            font-size: 3rem;
+            padding: 18px 30px;
+            background: rgba(0, 0, 0, 0.45);
+            border-radius: 12px;
+            animation: float 4s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+            100% { transform: translateY(0); }
+        }
+
+        /* ==================== PREMIUM BOX STYLE ==================== */
+
+        .box {
+            background: linear-gradient(145deg, #ffffff, #e8e8e8);
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 6px 6px 15px rgba(0,0,0,0.15),
+                        -4px -4px 12px rgba(255,255,255,0.9);
+            margin-bottom: 35px;
+            transition: 0.3s ease-in-out;
+        }
+
+        .box:hover {
+            transform: translateY(-5px);
+            box-shadow: 10px 10px 20px rgba(0,0,0,0.18),
+                        -5px -5px 15px rgba(255,255,255,0.95);
+        }
+
+        section {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: 0.7s ease-out;
+            padding: 50px 10%;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==================== COURSES ==================== */
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .course-box {
+            padding: 20px;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .course-box:hover {
+            transform: scale(1.05);
+        }
+
+        /* ==================== GALLERY ==================== */
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: .3s;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.05);
+        }
+
+        /* ==================== FORM ==================== */
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 20px;
+            border: 1px solid #bbb;
+            border-radius: 6px;
+        }
+
+        button {
+            background: #ff9800;
+            color: white;
+            padding: 14px 22px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #e58900;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #333;
+            color: white;
+            margin-top: 30px;
+        }
+
+        /* ==================== SOCIAL BUTTONS ==================== */
+
+        .social-btn {
+            display: inline-block;
+            padding: 12px 25px;
+            margin: 10px;
+            border-radius: 6px;
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+        }
+
+        .insta { background: #E1306C; }
+        .fb    { background: #1877F2; }
+
+        /* ==================== WHATSAPP BUTTON ==================== */
+
+        .whatsapp {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 35px;
+            text-align: center;
+            line-height: 60px;
+            text-decoration: none;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+            z-index: 9999;
+        }
+
+        /* ==================== FLOATING ENQUIRY BUTTON ==================== */
+
+        #enquiry-float {
+            position: fixed;
+            bottom: 100px;
+            right: 25px;
+            background: #ff9800;
+            color: white;
+            padding: 14px 22px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+            cursor: pointer;
+            z-index: 9998;
+            transition: 0.3s ease;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        #enquiry-float.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #enquiry-float:hover {
+            background: #e58900;
+        }
+
+        /* ==================== INSTAGRAM FULL WIDTH ==================== */
+
+        .insta-wrapper {
+            width: 100%;
+        }
+
+        .insta-wrapper .instagram-media {
+            max-width: 100% !important;
+            width: 100% !important;
+        }
+
+        .insta-section {
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        .insta-section h2 {
+            padding-left: 10%;
+        }
+
+        /* ==================== SUCCESS STAR ANIMATION ==================== */
+
+        #success-stars {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 99999;
+            pointer-events: none;
+            display: none;
+        }
+
+        .star {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: gold;
+            border-radius: 50%;
+            animation: explode 1.2s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes explode {
+            0% { transform: translate(0,0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--x), var(--y)) scale(0.2); opacity: 0; }
+        }
+
+        .success-text {
+            position: fixed;
+            top: 58%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #28a745;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            animation: fadeout 1.5s ease forwards;
+            z-index: 99999;
+        }
+
+        @keyframes fadeout {
+            0% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- ==================== HEADER ==================== -->
+
+<header>
+    <div class="bg-fallback"></div>
+    <div id="particles-js"></div>
+    <h1>Learn Guitar with Poonam Krishna Tamuli 🎸</h1>
+</header>
+
+<!-- ==================== ABOUT ==================== -->
+
+<section class="box">
+    <h2>About Me</h2>
+    <p>
+        I am a passionate guitar teacher offering personalized 1-on-1 guitar coaching worldwide,
+        specializing in acoustic, electric, fingerstyle, stage performance and confidence building.
+    </p>
+</section>
+
+<!-- ==================== COURSES ==================== -->
+
+<section class="courses box">
+    <h2>Courses Offered</h2>
+    <div class="courses-grid">
+        <div class="course-box">
+            <h3>Beginner Guitar</h3>
+            <p>Learn chords, rhythm & foundation techniques.</p>
+        </div>
+        <div class="course-box">
+            <h3>Intermediate Guitar</h3>
+            <p>Fingerstyle, improvisation & live performance skills.</p>
+        </div>
+        <div class="course-box">
+            <h3>Advanced Mastery</h3>
+            <p>Lead guitar, advanced techniques & stage expression.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== GALLERY ==================== -->
+
+<section class="box">
+    <h2>Stage Performances & Gallery</h2>
+    <div class="gallery-grid">
+        <img src="https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2?auto=format&fit=crop&w=800&q=60">
+        <img src="https://images.unsplash.com/photo-1513883049090-d0b7439799bf?auto=format&fit=crop&w=800&q=60">
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=60">
+        <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=60">
+        <img src="https://images.unsplash.com/photo-1523755231516-e43fd2e8dca5?auto=format&fit=crop&w=800&q=60">
+    </div>
+</section>
+
+<!-- ==================== YOUTUBE ==================== -->
+
+<section class="box">
+    <h2>Latest YouTube Performance</h2>
+    <div style="text-align:center;">
+        <iframe width="100%" height="350"
+            src="https://www.youtube.com/embed/1UMRZaXSdJw"
+            frameborder="0" allowfullscreen>
+        </iframe>
+    </div>
+</section>
+
+<!-- ==================== INSTAGRAM FEED FULL WIDTH ==================== -->
+
+<section class="box insta-section">
+    <h2>Instagram Feed</h2>
+
+    <div class="insta-wrapper">
+        <blockquote class="instagram-media"
+            data-instgrm-permalink="https://www.instagram.com/guitar.affects/"
+            data-instgrm-version="14">
+        </blockquote>
+    </div>
+
+    <script async src="//www.instagram.com/embed.js"></script>
+</section>
+
+<!-- ==================== INSTAGRAM HIGHLIGHTS ==================== -->
+
+<section class="box">
+    <h2>Instagram Highlights</h2>
+
+    <div style="display:flex; overflow-x:auto; gap:15px;">
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/CODE1/" data-instgrm-version="14"></blockquote>
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/CODE2/" data-instgrm-version="14"></blockquote>
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/CODE3/" data-instgrm-version="14"></blockquote>
+    </div>
+
+    <script async src="//www.instagram.com/embed.js"></script>
+</section>
+
+<!-- ==================== SOCIAL LINKS ==================== -->
+
+<section class="box">
+    <h2>Follow Me on Social Media</h2>
+
+    <a href="https://www.instagram.com/guitar.affects?igsh=dWZ1ZmxjNXMyaWsw"
+       target="_blank" class="social-btn insta">Instagram</a>
+
+    <a href="https://www.facebook.com/mirakash.ali?mibextid=rS40aB7S9Ucbxw6v"
+       target="_blank" class="social-btn fb">Facebook</a>
+</section>
+
+<!-- ==================== ENQUIRY FORM ==================== -->
+
+<section class="box" id="enquiry-form-section">
+    <h2>Enquiry Form</h2>
+
+    <input id="name" placeholder="Your Name" required>
+    <input id="email" placeholder="Your Email" required>
+    <input id="phone" placeholder="Your Phone Number" required>
+    <input id="country" placeholder="Your Country" required>
+    <textarea id="message" placeholder="Your Message"></textarea>
+
+    <button onclick="submitForm()">Submit</button>
+
+    <pre id="result"></pre>
+</section>
+
+<footer>
+    © 2025 Guitar Classes by Poonam Krishna Tamuli
+</footer>
+
+<!-- FLOATING ENQUIRY BUTTON -->
+<div id="enquiry-float" onclick="scrollToEnquiry()">Enquire Now</div>
+
+<!-- WHATSAPP BUTTON -->
+<a class="whatsapp"
+   href="https://wa.me/919902667646?text=Hello!%20I%20want%20to%20learn%20guitar."
+   target="_blank">💬</a>
+
+<!-- SUCCESS STAR CONTAINER -->
+<div id="success-stars"></div>
+
+<!-- PARTICLES JS -->
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+<script>
+    particlesJS("particles-js", {
+        "particles": {
+            "number": { "value": 90 },
+            "size": { "value": 3 },
+            "move": { "speed": 1 },
+            "line_linked": { "opacity": 0.2 }
+        }
+    });
+</script>
+
+<!-- FORM + FLOAT BUTTON + SUCCESS ANIMATION LOGIC -->
+<script>
+    async function submitForm() {
+        const payload = {
+            name: document.getElementById("name").value,
+            email: document.getElementById("email").value,
+            phone: document.getElementById("phone").value,
+            country: document.getElementById("country").value,
+            message: document.getElementById("message").value
+        };
+
+        const res = await fetch("https://gir03utc29.execute-api.ap-south-1.amazonaws.com/enquiry", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        });
+
+        showSuccessAnimation();
+    }
+
+    // Floating enquiry button visibility
+    window.addEventListener("scroll", () => {
+        const scrollPos = window.scrollY;
+        const pageHeight = document.body.scrollHeight - window.innerHeight;
+
+        if (scrollPos > pageHeight * 0.35) {
+            document.getElementById("enquiry-float").classList.add("visible");
+        } else {
+            document.getElementById("enquiry-float").classList.remove("visible");
+        }
+    });
+
+    // Scroll to enquiry section
+    function scrollToEnquiry() {
+        document.querySelector("#enquiry-form-section").scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+
+    // Fade-in animation for sections
+    const sections = document.querySelectorAll("section");
+    window.addEventListener("scroll", () => {
+        sections.forEach(sec => {
+            if (sec.getBoundingClientRect().top < window.innerHeight - 100) {
+                sec.classList.add("visible");
+            }
+        });
+    });
+
+    // ================= SUCCESS STAR EXPLOSION ==================
+
+    function showSuccessAnimation() {
+        const container = document.getElementById("success-stars");
+        container.innerHTML = "";
+        container.style.display = "block";
+
+        // Create 30 stars
+        for (let i = 0; i < 30; i++) {
+            const star = document.createElement("div");
+            star.classList.add("star");
+
+            const angle = Math.random() * 2 * Math.PI;
+            const distance = 120 + Math.random() * 80;
+
+            star.style.setProperty("--x", `${Math.cos(angle) * distance}px`);
+            star.style.setProperty("--y", `${Math.sin(angle) * distance}px`);
+
+            container.appendChild(star);
+        }
+
+        // Success message
+        const msg = document.createElement("div");
+        msg.classList.add("success-text");
+        msg.textContent = "✨ Submitted Successfully! ✨";
+        document.body.appendChild(msg);
+
+        // Remove animation after 1.5s
+        setTimeout(() => {
+            container.style.display = "none";
+            msg.remove();
+        }, 8000);
+    }
+</script>
+
+</body>
+</html>

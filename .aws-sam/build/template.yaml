@@ -1,0 +1,76 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Guitar Demo - Cheap Infra with SES + Admin
+Resources:
+  EnquiryTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: guitar-enquiries
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+      - AttributeName: id
+        AttributeType: S
+      KeySchema:
+      - AttributeName: id
+        KeyType: HASH
+  EnquiryApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowMethods:
+        - GET
+        - POST
+        AllowOrigins:
+        - '*'
+        AllowHeaders:
+        - Content-Type
+  SaveEnquiryFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: SaveEnquiryFunction
+      Handler: save.handler
+      Runtime: nodejs18.x
+      Environment:
+        Variables:
+          TABLE_NAME: guitar-enquiries
+          EMAIL_TO: akashrockstar010188@gmail.com
+      Policies:
+      - DynamoDBCrudPolicy:
+          TableName: guitar-enquiries
+      - arn:aws:iam::aws:policy/AmazonSESFullAccess
+      Events:
+        ApiEvent:
+          Type: HttpApi
+          Properties:
+            Path: /enquiry
+            Method: POST
+            ApiId:
+              Ref: EnquiryApi
+    Metadata:
+      SamResourceId: SaveEnquiryFunction
+  ListEnquiryFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ListEnquiryFunction
+      Handler: list.handler
+      Runtime: nodejs18.x
+      Environment:
+        Variables:
+          TABLE_NAME: guitar-enquiries
+      Policies:
+      - DynamoDBReadPolicy:
+          TableName: guitar-enquiries
+      Events:
+        ApiEvent2:
+          Type: HttpApi
+          Properties:
+            Path: /admin/enquiries
+            Method: GET
+            ApiId:
+              Ref: EnquiryApi
+    Metadata:
+      SamResourceId: ListEnquiryFunction
+Outputs:
+  ApiBaseUrl:
+    Value:
+      Fn::Sub: https://${EnquiryApi}.execute-api.${AWS::Region}.amazonaws.com

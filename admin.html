@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head><title>Admin View</title></head>
+<body>
+<h2>All Enquiries</h2>
+<button onclick="load()">Load</button>
+<pre id="out"></pre>
+<script>
+async function load(){
+ let res=await fetch("https://gir03utc29.execute-api.ap-south-1.amazonaws.com/admin/enquiries");
+ let data=await res.json();
+ out.innerText=JSON.stringify(data,null,2);
+}
+</script>
+</body>
+</html>
